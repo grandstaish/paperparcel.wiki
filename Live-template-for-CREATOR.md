@@ -4,8 +4,8 @@ Steps:
 
 1. Open Preferences... -> Editor -> Live Templates
 2. Click '+' under 'Android'
-3. Under abbreviation, type the keyword you want to use to create the CREATOR (e.g. 'creator')
-4. Write a description to help you remember what this command does (e.g. 'Create a parcelable Creator instance')
+3. Under 'Abbreviation', type the keyword you want to use to create the CREATOR (e.g. 'creator')
+4. Under 'Description', type a message to help you remember what this command does (e.g. 'Create a PaperParcelable Creator instance')
 5. Type the following code into the template text:
  
    ``` java
@@ -13,9 +13,9 @@ Steps:
       @JvmField val CREATOR = PaperParcelable.Creator($CLASS_NAME$::class.java)
    }
    ```
-6. Define the 'applicable contexts' to Kotlin class
+6. Define the 'Applicable contexts' to 'Kotlin -> Class'
 7. Click 'Edit Variables'
-8. Under 'Expression' for 'CLASS_NAME', type `classNameComplete()` 
+8. Under 'Expression' for `CLASS_NAME`, type `classNameComplete()` 
 9. Apply changes
 
 Now you can simply type your keyword in your data class, press the Tab key, and you'll get an auto-complete box for class names so you can quickly type in the class name. 
