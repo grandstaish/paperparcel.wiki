@@ -15,7 +15,7 @@ Steps:
    ```
 6. Define the 'applicable contexts' to Kotlin class
 7. Click 'Edit Variables'
-8. Under 'Expression' for 'CLASS_NAME', type `classNameComplete()` (unfortunately there is no className like in Java, which would auto write the containing class name)
+8. Under 'Expression' for 'CLASS_NAME', type `classNameComplete()` 
 9. Apply changes
 
 Now you can simply type your keyword in your data class, press the Tab key, and you'll get an auto-complete box for class names so you can quickly type in the class name. 
