@@ -1,3 +1,5 @@
+Data classes can contain members with any of the following types:
+
 * All primitives and their wrapped counterparts 
 * Any `List`, `Map`, or `Set` of the listed types (you can even nest parameters, e.g.: `List<Set<Integer>>`)
 * `CharSequence` and `String`
