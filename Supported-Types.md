@@ -1,14 +1,13 @@
-* All primitives and their wrapped counterparts
-* Any List, Map, or Set of the listed types
+* All primitives and their wrapped counterparts 
+* Any List, Map, or Set of the listed types (you can even nest parameters, e.g.: List<Set<Integer>>)
 * CharSequence and String
-* Any class that implements Parcelable
+* Any class that implements Parcelable (e.g. other PaperParcelable data classes)
 * Bundle and PersistableBundle
 * Size and SizeF
-* SparseArray of any of the listed types
+* SparseArray of any of the listed types 
 * SparseBooleanArray
-* Arrays of any of the listed types
+* Arrays of any of the listed types (including multi-dimensional arrays)
 * Any Serializable type
 * Any Enum type
 * IBinder types
-
-And anything else can be supported via the TypeAdapter interface
+* Anything else can be supported via the TypeAdapter interface
