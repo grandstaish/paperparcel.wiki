@@ -1,0 +1,1 @@
+[Supported Types](https://github.com/grandstaish/paperparcel/wiki/Supported-Types)
