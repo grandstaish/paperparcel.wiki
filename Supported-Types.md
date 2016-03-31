@@ -8,7 +8,7 @@ Data classes can contain members with any of the following types:
 * `Size` and `SizeF`
 * `SparseArray` of any supported types 
 * `SparseBooleanArray`
-* Arrays of any supported types (including multi-dimensional arrays)
+* `Array` of any supported types (including multi-dimensional arrays)
 * Any `Serializable` type
 * Any `Enum` type
 * `IBinder` types
