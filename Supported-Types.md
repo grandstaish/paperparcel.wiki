@@ -6,9 +6,9 @@ Data classes can contain members with any of the following types:
 * Any class that implements `Parcelable` (e.g. other `PaperParcelable` data classes)
 * `Bundle` and `PersistableBundle`
 * `Size` and `SizeF`
-* `SparseArray` of any of supported types 
+* `SparseArray` of any supported types 
 * `SparseBooleanArray`
-* Arrays of any of supported types (including multi-dimensional arrays)
+* Arrays of any supported types (including multi-dimensional arrays)
 * Any `Serializable` type
 * Any `Enum` type
 * `IBinder` types
