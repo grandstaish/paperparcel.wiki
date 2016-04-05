@@ -1,0 +1,53 @@
+Occasionally when using PaperParcel you might find the need to parcel an unknown type, or modify how an object is read/written to a parcel. TypeAdapters allow you to do this.
+
+A good example of when you might want this functionality is with java.util.Date objects. By default, PaperParcel will recognise Date as Serializable, and use Serialization as the Parcel reading/writing mechanism. Serialization is slow, so you might want to write a custom TypeAdapter for a Date object:
+
+``` java
+class DateTypeAdapter : TypeAdapter<Date> {
+    override fun writeToParcel(value: Date, outParcel: Parcel, flags: Int) {
+        outParcel.writeLong(value.time)
+    }
+
+    override fun readFromParcel(inParcel: Parcel): Date {
+        return Date(inParcel.readLong())
+    }
+}
+```
+
+The TypeAdapters can be applied in multiple ways:
+
+#### Global TypeAdapters
+
+Annotate your type adapter with `@DefaultAdapter`:
+
+``` java
+@DefaultAdapter 
+class DateTypeAdapter : TypeAdapter<Date> {
+  // ... 
+}
+```
+
+In this example, PaperParcel will automatically use this TypeAdapter for any Date type unless a more explicit TypeAdapter is defined later.
+
+#### Class TypeAdapters
+
+Add the list of specific TypeAdapters to the data class. This will take precedence over global TypeAdapters and will apply to all variables in this class of the specified type.
+
+``` java
+@PaperParcel
+@TypeAdapters(DateTypeAdapter::class)
+data class Example(
+  val a: Date
+) : PaperParcelable { ... }
+```
+
+#### Variable TypeAdapters
+
+Add the list of specific TypeAdapters directly on the variable. These will take precedence over both global and class-scoped TypeAdapters and will only apply to the annotated variable.
+
+``` java
+@PaperParcel
+data class Example(
+  @TypeAdapters(DateTypeAdapter::class) val a: Date
+) : PaperParcelable { ... }
+```
