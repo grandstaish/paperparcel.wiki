@@ -12,4 +12,4 @@ Data classes can contain members with any of the following types:
 * Any `Serializable` type
 * Any `Enum` type
 * `IBinder` types
-* Anything else can be supported via the `TypeAdapter` interface
+* Anything else can be supported via the `TypeAdapter` interface (see [Type Adapters](https://github.com/grandstaish/paperparcel/wiki/Type-Adapters)
