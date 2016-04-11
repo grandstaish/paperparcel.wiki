@@ -9,41 +9,7 @@ data class Example(
 )
 ```
 
-Produces:
-
-``` java
-public final class ExampleParcel implements TypedParcelable<Example> {
-  public static final Parcelable.Creator<ExampleParcel> CREATOR = new Parcelable.Creator<ExampleParcel>() {
-    @Override public ExampleParcel createFromParcel(Parcel in) {
-      int test = in.readInt();
-      Example data = new Example(test);
-      return new ExampleParcel(data);
-    }
-    @Override public ExampleParcel[] newArray(int size) {
-      return new ExampleParcel[size];
-    }
-  };
-
-  public final Example data;
-
-  public ExampleParcel(Example data) {
-    this.data = data;
-  }
-
-  @Override
-  public int describeContents() {
-    return 0;
-  }
-
-  @Override
-  public void writeToParcel(Parcel dest, int flags) {
-    int test = this.data.getTest();
-    dest.writeInt(test);
-  }
-}
-```
-
-The usage for this is simple, just "wrap" the object and pass it through an `Intent` or `Bundle` like so:
+Generates a class named `ExampleParcel` (the name is always in the format of {className} + Parcel), which is Parcelable and has a public constructor that takes in an `Example` instance. The usage for this is simple, just "wrap" the object and pass it through an `Intent` or `Bundle` like so:
 
 ``` java
 val example = Example(42)
