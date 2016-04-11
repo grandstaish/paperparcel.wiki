@@ -1,6 +1,8 @@
-Occasionally when using PaperParcel you might find the need to parcel an unknown type, or modify how an object is read/written to a parcel. TypeAdapters allow you to do this.
+Occasionally when using PaperParcel you might find the need to parcel an unknown type, or modify how an object is read/written to a parcel. `TypeAdapter`s allow you to do this.
 
-A good example of when you might want this functionality is with java.util.Date objects. By default, PaperParcel will recognise Date as Serializable, and use Serialization as the Parcel reading/writing mechanism. Serialization is slow, so you might want to write a custom TypeAdapter for a Date object:
+A good example of when you might want this functionality is with `java.util.Date` objects. By default, PaperParcel will recognise `Date` as `Serializable`, and use Serialization as the `Parcel` reading/writing mechanism. Serialization is slow, so you might want to write a custom `TypeAdapter` for a `Date`.
+
+Defining `TypeAdapter`s for a particular type automatically allows the use of this type with any container type, e.g. a `TypeAdapter` for `Date` will apply to the `Date` elements in `List<Map<String, Date>>`. 
 
 ``` java
 class DateTypeAdapter : TypeAdapter<Date> {
@@ -14,9 +16,9 @@ class DateTypeAdapter : TypeAdapter<Date> {
 }
 ```
 
-The TypeAdapters can be applied in multiple ways:
+`TypeAdapter`s can be applied in multiple ways:
 
-#### Global TypeAdapters
+**Default TypeAdapters**
 
 Annotate your type adapter with `@DefaultAdapter`:
 
@@ -29,7 +31,7 @@ class DateTypeAdapter : TypeAdapter<Date> {
 
 In this example, PaperParcel will automatically use this TypeAdapter for any Date type unless a more explicit TypeAdapter is defined later.
 
-#### Class TypeAdapters
+**Class TypeAdapters**
 
 Add the list of specific TypeAdapters to the data class. This will take precedence over global TypeAdapters and will apply to all variables in this class of the specified type.
 
@@ -41,7 +43,7 @@ data class Example(
 ) : PaperParcelable { ... }
 ```
 
-#### Variable TypeAdapters
+**Variable TypeAdapters**
 
 Add the list of specific TypeAdapters directly on the variable. These will take precedence over both global and class-scoped TypeAdapters and will only apply to the annotated variable.
 
