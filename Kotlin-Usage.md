@@ -1,6 +1,6 @@
 ### Basic usage:
 
-PaperParcel works by building `Parcelable` wrappers for any class annotated with `@PaperParcel`, e.g. 
+PaperParcel works by building a `Parcelable` wrapper for each class annotated with `@PaperParcel`, e.g. 
 
 ``` java
 @PaperParcel
