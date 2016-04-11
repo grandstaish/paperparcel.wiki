@@ -27,7 +27,7 @@ savedInstanceState?.let {
 
 ### Using PaperParcels to wrap/unwrap your data classes
 
-Rather than needing to use the generated `Parcelable` wrappers directly, it may be preferable to use the convenience class `PaperParcels` to wrap/unwrap your objects instead. 
+Rather than needing to use the generated wrappers directly, it may be preferable to use the convenience class `PaperParcels` to wrap/unwrap your objects instead. 
 
 Simply wrap like so:
 
