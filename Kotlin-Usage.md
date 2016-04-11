@@ -13,7 +13,7 @@ Generates a class named `ExampleParcel` (the name is always in the format of {cl
 
 ``` java
 val example = Example(42)
-savedInstanceState.putParcelable("example", new ExampleParcel(example))
+savedInstanceState.putParcelable("example", ExampleParcel(example))
 ```
 
 Then extract it later:
