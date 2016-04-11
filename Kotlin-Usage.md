@@ -65,6 +65,8 @@ data class Example(
 
 Note that the `CREATOR` field is boilerplate code and is a great candidate for a [Live Template](https://medium.com/google-developers/writing-more-code-by-writing-less-code-with-android-studio-live-templates-244f648d17c7#.q5h975yrd). I wrote a [quick tutorial in the wiki](https://github.com/grandstaish/paperparcel/wiki/Live-template-for-CREATOR) to help set it up.
 
+PaperParcelable simply just uses the aforementioned `PaperParcels` class to do the wrapping and unwrapping, so make sure you don't forget the `@PaperParcel` annotation because it'll require that the generated wrapper exists at runtime. 
+
 ### Generating a wrapper for a type makes it known to PaperParcel
 
 // TODO
