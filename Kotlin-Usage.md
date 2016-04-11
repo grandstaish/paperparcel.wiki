@@ -9,7 +9,7 @@ data class Example(
 )
 ```
 
-Generates a class named `ExampleParcel` (the name is always in the format of {className} + Parcel), which is Parcelable and has a public constructor that takes in an `Example` instance. The usage for this is simple, just "wrap" the object and pass it through an `Intent` or `Bundle` like so:
+Generates a class named `ExampleParcel` (the name is always in the format of {className} + Parcel), which is Parcelable and has a public constructor that takes in an `Example` instance. The usage for this is simple, just "wrap" your instance in the generated wrapper class and pass it through an `Intent` or `Bundle` like so:
 
 ``` java
 val example = Example(42)
