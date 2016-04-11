@@ -81,7 +81,7 @@ savedInstanceState?.let {
 
 ### Making data classes Parcelable
 
-When working with wrapper APIs, like described above, it can make it tricky to work with code that you don't control because that code won't know how to unwrap it on the other side. Hence making your data classes actually `Parcelable` themselves is preferred. Luckily, PaperParcel makes this easy using the [PaperParcelable](https://github.com/grandstaish/paperparcel/blob/master/paperparcel-kotlin/src/main/kotlin/nz/bradcampbell/paperparcel/PaperParcelable.kt) interface found in the [paperparcel-kotlin](https://github.com/grandstaish/paperparcel/tree/master/paperparcel-kotlin) module.
+When working with wrapper APIs, like described above, it can make it tricky to work with code that you don't control because the receiving code won't know how to unwrap it. Hence making your data classes actually `Parcelable` themselves is preferred. Luckily, PaperParcel makes this easy using the [PaperParcelable](https://github.com/grandstaish/paperparcel/blob/master/paperparcel-kotlin/src/main/kotlin/nz/bradcampbell/paperparcel/PaperParcelable.kt) interface found in the [paperparcel-kotlin](https://github.com/grandstaish/paperparcel/tree/master/paperparcel-kotlin) module.
 
 PaperParcelable can be used to make your data classes `Parcelable` like so:
 
