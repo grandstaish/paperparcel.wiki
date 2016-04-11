@@ -1,10 +1,12 @@
+### Overview
+
 Occasionally when using PaperParcel you might find the need to parcel an unknown type, or modify how an object is read/written to a parcel. `TypeAdapter`s allow you to do this.
 
 A good example of when you might want this functionality is with `java.util.Date` objects. By default, PaperParcel will recognise `Date` as `Serializable`, and use Serialization as the `Parcel` reading/writing mechanism. Serialization is slow, so you might want to write a custom `TypeAdapter` for a `Date`.
 
 Defining `TypeAdapter`s for a particular type automatically allows the use of this type with any container type, e.g. a `TypeAdapter` for `Date` will apply to the `Date` elements in `List<Map<String, Date>>`. 
 
-#### How to define a TypeAdapter:
+### How to define a TypeAdapter:
 
 ``` java
 class DateTypeAdapter : TypeAdapter<Date> {
@@ -18,7 +20,7 @@ class DateTypeAdapter : TypeAdapter<Date> {
 }
 ```
 
-#### How to apply a TypeAdapter:
+### How to apply a TypeAdapter:
 
 **Default TypeAdapters**
 
