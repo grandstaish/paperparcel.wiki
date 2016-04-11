@@ -4,6 +4,8 @@ A good example of when you might want this functionality is with `java.util.Date
 
 Defining `TypeAdapter`s for a particular type automatically allows the use of this type with any container type, e.g. a `TypeAdapter` for `Date` will apply to the `Date` elements in `List<Map<String, Date>>`. 
 
+**How to define a `TypeAdapter`:**
+
 ``` java
 class DateTypeAdapter : TypeAdapter<Date> {
     override fun writeToParcel(value: Date, outParcel: Parcel, flags: Int) {
