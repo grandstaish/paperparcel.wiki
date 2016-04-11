@@ -4,7 +4,7 @@ A good example of when you might want this functionality is with `java.util.Date
 
 Defining `TypeAdapter`s for a particular type automatically allows the use of this type with any container type, e.g. a `TypeAdapter` for `Date` will apply to the `Date` elements in `List<Map<String, Date>>`. 
 
-**How to define a `TypeAdapter`:**
+#### How to define a TypeAdapter:
 
 ``` java
 class DateTypeAdapter : TypeAdapter<Date> {
@@ -18,7 +18,7 @@ class DateTypeAdapter : TypeAdapter<Date> {
 }
 ```
 
-`TypeAdapter`s can be applied in multiple ways:
+#### How to apply a TypeAdapter:
 
 **Default TypeAdapters**
 
