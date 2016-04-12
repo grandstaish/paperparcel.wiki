@@ -20,6 +20,8 @@ class DateTypeAdapter : TypeAdapter<Date> {
 }
 ```
 
+Note: this example is defined as a `class`, but `TypeAdapter`s can also be defined as kotlin `object`s
+
 ### How to apply a TypeAdapter:
 
 **Default TypeAdapters**
