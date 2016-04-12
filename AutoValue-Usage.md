@@ -15,3 +15,28 @@ public abstract class Example implements Parcelable {
 Now your `AutoValue` class can be passed directly to a `Bundle` or `Intent`. 
 
 A simple example can be found in the [autovalue-example](https://github.com/grandstaish/paperparcel/tree/master/examples/autovalue-example) module.
+
+### TypeAdapter usage
+
+`TypeAdapter`s annotated with `@DefaultAdapter` will be used automatically unless a more specifically scoped adapter is applied. 
+
+For class-scoped `TypeAdapter`s, apply directly to the `@AutoValue` class, e.g.:
+
+``` java
+@AutoValue
+@TypeAdapters(DateTypeAdapter.class)
+public abstract class Example implements Parcelable {
+    ...
+}
+```
+
+For variable-scoped `TypeAdapter`s, apply directly to the abstract property method, e.g.:
+
+``` java
+@AutoValue
+public abstract class Example implements Parcelable {
+    @TypeAdapters(DateTypeAdapter.class)
+    public abstract Date test();
+    ...
+}
+```
