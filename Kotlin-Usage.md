@@ -72,8 +72,9 @@ Note that the `CREATOR` field is boilerplate code and is a great candidate for a
 PaperParcel allows you to use other `@PaperParcel` classes as properties without them being `Parcelable` themselves, e.g.:
 
 ``` java
-// This class is Parcelable as it is going to be passed directly to an Intent or Bundle without using the 
-// wrapping APIs in the calling and receiving code.
+// This class is Parcelable as it is going to be passed directly to 
+// an Intent or Bundle without using the wrapping APIs in the calling 
+// and receiving code.
 @PaperParcel
 data class Person(
   val id: Long,
@@ -85,8 +86,8 @@ data class Person(
   }
 }
 
-// This class isn't Parcelable, but PaperParcel will use the generated wrapper for this class when 
-// parcelling Person
+// This class isn't Parcelable, but PaperParcel will use the generated 
+// wrapper for this class when parcelling Person
 @PaperParcel
 data class ContactInfo(
   val phoneNumber: String,
