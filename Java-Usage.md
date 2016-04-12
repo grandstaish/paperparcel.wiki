@@ -152,3 +152,5 @@ public final class Example {
   }
 }
 ```
+
+This applies for `TypeAdapter`s too
