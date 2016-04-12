@@ -37,6 +37,8 @@ if (savedInstanceState != null) {
 
 ### PaperParcel class formatting rules
 
+// TODO: update
+
 PaperParcel makes the following assumptions about an annotated classes: 
 
 - The primary constructor must have public or default visibility 
