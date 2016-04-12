@@ -108,7 +108,7 @@ public final class Person extends PaperParcelable {
   public static final PaperParcelable.Creator<Person> CREATOR 
       = new PaperParcelable.Creator<>(Person.class);
 
-  long id; // Default-visibility or public member variables don't need accessor methods!
+  long id; 
   String name;
   ContactInfo contactInfo;
 
