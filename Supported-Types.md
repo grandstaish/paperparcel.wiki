@@ -3,7 +3,7 @@ Data classes can contain members with any of the following types:
 * All primitives and their wrapped counterparts 
 * Any `List`, `Map`, or `Set` of supported types (e.g.: `val googleDirections: List<List<HashMap<String, String>>>`)
 * `CharSequence` and `String`
-* Any class that implements `Parcelable` (e.g. other `PaperParcelable` data classes)
+* Any class that implements `Parcelable`
 * `Bundle` and `PersistableBundle`
 * `Size` and `SizeF`
 * `SparseArray` of any supported types 
