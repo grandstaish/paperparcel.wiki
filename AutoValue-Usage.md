@@ -1,3 +1,5 @@
+### Basic usage
+
 Simply implement `Parcelable` on your AutoValue class and PaperParcel's AutoValue extension will take care of the rest, e.g.:
 
 ``` java
