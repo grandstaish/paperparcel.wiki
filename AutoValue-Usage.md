@@ -18,7 +18,7 @@ A simple example can be found in the [autovalue-example](https://github.com/gran
 
 ### TypeAdapter usage
 
-Any `TypeAdapter`s annotated with `@DefaultAdapter` will be used automatically unless a more specifically scoped adapter is applied. 
+Any `TypeAdapter` annotated with `@DefaultAdapter` will be used automatically unless a more specifically scoped adapter is applied. 
 
 For class-scoped `TypeAdapter`s, apply directly to the `@AutoValue` class, e.g.:
 
