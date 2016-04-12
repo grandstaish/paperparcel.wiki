@@ -9,7 +9,7 @@ data class Example(
 )
 ```
 
-Generates a class named `ExampleParcel` (the name is always `{className}Parcel`) which is `Parcelable` and has the code to read and write an `Example` object to and from a `Parcel`. `ExampleParcel` has a public constructor that takes in an `Example` instance and has a public member variable named `data` in which you can retrieve your data class from later. The usage for this is simple, just "wrap" your instance in the generated wrapper class and pass it through an `Intent` or `Bundle` like so:
+Generates a class named `ExampleParcel` (the name is always `{ClassName}Parcel`) which is `Parcelable` and has the code to read and write an `Example` object to and from a `Parcel`. `ExampleParcel` has a public constructor that takes in an `Example` instance and has a public member variable named `data` in which you can retrieve your data class from later. The usage for this is simple, just "wrap" your instance in the generated wrapper class and pass it through an `Intent` or `Bundle` like so:
 
 ``` java
 val example = Example(42)
