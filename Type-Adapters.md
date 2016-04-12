@@ -20,7 +20,7 @@ class DateTypeAdapter : TypeAdapter<Date> {
 }
 ```
 
-Note: this example is defined as a `class`, but `TypeAdapter`s can also be defined as kotlin `object`s
+This example is defined as a `class`, but `TypeAdapter`s can also be defined as kotlin `object`s
 
 ### How to apply a TypeAdapter:
 
@@ -46,7 +46,7 @@ Add the list of specific TypeAdapters to the data class. This will take preceden
 @TypeAdapters(DateTypeAdapter::class)
 data class Example(
   val a: Date
-) : PaperParcelable { ... }
+) 
 ```
 
 **Variable TypeAdapters**
@@ -57,5 +57,5 @@ Add the list of specific TypeAdapters directly on the variable. These will take 
 @PaperParcel
 data class Example(
   @TypeAdapters(DateTypeAdapter::class) val a: Date
-) : PaperParcelable { ... }
+) 
 ```
