@@ -69,15 +69,67 @@ Note that the `CREATOR` field is boilerplate code and is a great candidate for a
 
 ### Generating a wrapper for a type makes it known to PaperParcel
 
-// TODO
+PaperParcel allows you to use other `@PaperParcel` classes as properties without them being `Parcelable` themselves, e.g.:
 
-### Having a TypeAdapter for a type makes it known to PaperParcel
+``` java
+// This class is Parcelable as it is going to be passed directly to an Intent or Bundle without using the 
+// wrapping APIs in the calling and receiving code.
+@PaperParcel
+data class Person(
+  val id: Long,
+  val name: String,
+  val contactInfo: ContactInfo
+) : PaperParcelable {
+  companion object {
+    @JvmField val CREATOR = PaperParcelable.Creator(Person::class.java)
+  }
+}
 
-// TODO
+// This class isn't Parcelable, but PaperParcel will use the generated wrapper for this class when 
+// parcelling Person
+@PaperParcel
+data class ContactInfo(
+  val phoneNumber: String,
+  val address: String
+)
+```
 
-### Singletons (Kotlin object declarations)
+This is encouraged to help reduce boilerplate code. 
 
-// TODO: type adapter singletons, paperparcelable singletons, regular singletons.
+### Kotlin object declarations
+
+Kotlin `object`s are supported, as well as data classes. The API is no different, e.g.:
+
+To generate a wrapper:
+
+``` java
+@PaperParcel
+object Example
+```
+
+Or to make it `Parcelable` itself:
+
+``` java
+@PaperParcel
+object Example : PaperParcelable {
+  @JvmField val CREATOR = PaperParcelable.Creator(Example::class.java)
+}
+```
+
+Additionally, `TypeAdapter`s can be `object`s too:
+
+``` java
+@DefaultAdapter
+object DateTypeAdapter : TypeAdapter<Date> {
+  override fun writeToParcel(value: Date, outParcel: Parcel, flags: Int) {
+    outParcel.writeLong(value.time)
+  }
+
+  override fun readFromParcel(inParcel: Parcel): Date {
+    return Date(inParcel.readLong())
+  }
+}
+```
 
 ### Real world example
 
