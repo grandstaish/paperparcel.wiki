@@ -12,7 +12,7 @@ E.g.:
 ``` java
 @PaperParcel
 public final class Example extends PaperParcelable {
-  private static final PaperParcelable.Creator<Example> CREATOR = new PaperParcelable.Creator<>(Example.class);
+  public static final PaperParcelable.Creator<Example> CREATOR = new PaperParcelable.Creator<>(Example.class);
 
   private final int firstMember;
   private final long secondMember;
