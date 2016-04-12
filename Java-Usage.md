@@ -139,5 +139,16 @@ This is encouraged to help reduce boilerplate code.
 
 ### Singletons
 
-// TODO
+If your model class has a `public static final` instance of itself named `INSTANCE`, then PaperParcel will just use this object and won't bother parcelling/unparcelling anything, e.g.:
 
+``` java
+@PaperParcel
+public final class Example {
+  public static final Example INSTANCE = new Example();
+
+  private final int test = 42;
+
+  private Example() {
+  }
+}
+```
