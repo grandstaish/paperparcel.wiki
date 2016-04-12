@@ -67,7 +67,7 @@ if (savedInstanceState != null) {
 
 ### Making model classes Parcelable
 
-When working with wrapper APIs, like described above, it can make it tricky to work with code that you don't control because the receiving code won't know how to unwrap it. Hence making your model classes implement `Parcelable` themselves is the _preferred_ technique. Luckily, PaperParcel makes this easy using the [PaperParcelable](https://github.com/grandstaish/paperparcel/blob/master/paperparcel-java7/src/main/java/nz/bradcampbell/paperparcel/PaperParcelable.java) interface found in the [paperparcel-kotlin](https://github.com/grandstaish/paperparcel/tree/master/paperparcel-java7) module.
+When working with wrapper APIs, like described above, it can make it tricky to work with code that you don't control because the receiving code won't know how to unwrap it. Hence making your model classes implement `Parcelable` themselves is the _preferred_ technique. Luckily, PaperParcel makes this easy using the [PaperParcelable](https://github.com/grandstaish/paperparcel/blob/master/paperparcel-java7/src/main/java/nz/bradcampbell/paperparcel/PaperParcelable.java) class found in the [paperparcel-java7](https://github.com/grandstaish/paperparcel/tree/master/paperparcel-java7) module (PaperParcelable is defined as an interface with default methods in [paperparcel-java8](https://github.com/grandstaish/paperparcel/tree/master/paperparcel-java8) if your app targets Android N+).
 
 `PaperParcelable` can be used to make your data classes `Parcelable` like so:
 
@@ -94,8 +94,6 @@ Note that the `CREATOR` field is boilerplate code and is a great candidate for a
 `PaperParcelable` uses the aforementioned `PaperParcels` class to do the wrapping and unwrapping internally, so make sure you don't forget the `@PaperParcel` annotation on your data class because it'll require that there is a generated wrapper at runtime. 
 
 If you can't `extend PaperParcelable`, it's not required. Just `implement Parcelable` instead, and copy implementation for `writeToParcel` and `describeContents` (they're both 1-liners). 
-
-If your app targets Android N+, [paperparcel-java8](https://github.com/grandstaish/paperparcel/tree/master/paperparcel-java8) provides `PaperParcelable` as an interface with `default` methods. 
 
 ### Generating a wrapper for a type makes it known to PaperParcel
 
@@ -140,5 +138,4 @@ This is encouraged to help reduce boilerplate code.
 ### Singletons
 
 // TODO
-
 
