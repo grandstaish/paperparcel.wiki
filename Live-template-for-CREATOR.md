@@ -1,3 +1,5 @@
+**Important: all information in this on this page is only relevant to PaperParcel 1.x. For information on the latest version of PaperParcel, visit http://grandstaish.github.io/paperparcel/**
+
 While it's nice that you don't have to write the implementation of the CREATOR field, it is still a little bit of boilerplate that you need to add it yourself. This is the perfect case for a [Live Template](https://medium.com/google-developers/writing-more-code-by-writing-less-code-with-android-studio-live-templates-244f648d17c7#.q5h975yrd).
 
 Steps:
