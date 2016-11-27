@@ -1,3 +1,5 @@
+**Important: all information in this on this page is only relevant to PaperParcel 1.x. For information on the latest version of PaperParcel, visit http://grandstaish.github.io/paperparcel/**
+
 ### Overview
 
 Occasionally when using PaperParcel you might find the need to parcel an unknown type, or modify how an object is read/written to a parcel. `TypeAdapter`s allow you to do this.
