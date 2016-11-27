@@ -1,3 +1,5 @@
+**Important: all information in this on this page is only relevant to PaperParcel 1.x. For information on the latest version of PaperParcel, visit http://grandstaish.github.io/paperparcel/**
+
 Data classes can contain members with any of the following types:
 
 * All primitives and their wrapped counterparts 
