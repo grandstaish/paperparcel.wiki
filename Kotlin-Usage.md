@@ -1,3 +1,5 @@
+**Important: all information in this on this page is only relevant to PaperParcel 1.x. For information on the latest version of PaperParcel, visit http://grandstaish.github.io/paperparcel/**
+
 ### Basic usage:
 
 PaperParcel works by building a `Parcelable` wrapper for each class annotated with `@PaperParcel`, e.g. 
